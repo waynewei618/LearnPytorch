@@ -1,0 +1,8 @@
+*.zip
+*.exe
+data/FashionMNIST/*
+*.pyc
+炮哥带你学/源码/**/data/*
+**/.idea/*
+*.pth
+炮哥带你学/源码/*-*/*

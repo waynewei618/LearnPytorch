@@ -1,0 +1,131 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "inputs": [
+        {
+            "id": "model",
+            "type": "pickString",
+            "description": "Select model:",
+            "options": [
+                "LeNet",
+                "AlexNet",
+                "VGGNet",
+                "GoogLeNet",
+                "ResNet18",
+            ],
+            "default": "LeNet"
+        },
+        {
+            "id": "photo_size",
+            "type": "pickString",
+            "description": "Select photo size:",
+            "options": [
+                "28",
+                "224",
+            ],
+            "default": "224"
+        },
+        {
+            "id": "batch_size",
+            "type": "pickString",
+            "description": "Select batch size:",
+            "options": [
+                "4",
+                "8",
+                "12",
+                "24",
+                "32",
+                "64",
+            ],
+            "default": "32"
+        },
+        {
+            "id": "mode",
+            "type": "pickString",
+            "description": "Select mode:",
+            "options": [
+                "train",
+                "test",
+            ],
+            "default": "train"
+        },
+        {
+            "id": "data_dir",
+            "type": "promptString",
+            "description": "本地数据集路径 (可选，留空使用 FashionMNIST):",
+            "default": ""
+        },
+    ],
+    "configurations": [
+        {
+            "name": "plot",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "plot.py",
+            "python": "${command:python.interpreterPath}",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/src",
+            "args": [
+                "-b",
+                "${input:batch_size}",
+                "-p",
+                "${input:photo_size}",
+            ],
+            "justMyCode": true
+        },
+        {
+            "name": "train",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "train.py",
+            "python": "${command:python.interpreterPath}",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/src",
+            "args": [
+                "-m",
+                "${input:model}",
+                "-b",
+                "${input:batch_size}",
+                "-p",
+                "${input:photo_size}",
+                "--mode",
+                "train",
+                "-d",
+                "${input:data_dir}",
+            ],
+            "justMyCode": true,
+            "env": {
+                "CUDA_VISIBLE_DEVICES": "0",
+                "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
+            },
+        },
+        {
+            "name": "test",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "train.py",
+            "python": "${command:python.interpreterPath}",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/src",
+            "args": [
+                "-m",
+                "${input:model}",
+                "-b",
+                "${input:batch_size}",
+                "-p",
+                "${input:photo_size}",
+                "--mode",
+                "test",
+                "-d",
+                "${input:data_dir}",
+            ],
+            "justMyCode": true,
+            "env": {
+                "CUDA_VISIBLE_DEVICES": "0",
+                "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
+            },
+        },
+    ]
+}
