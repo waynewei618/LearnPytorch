@@ -254,8 +254,14 @@ def train(model: nn.Module, train_data_loader, val_data_loader, num_epochs):
     model.load_state_dict(best_model_wts)
     model_name = model.__class__.__name__
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-    torch.save(best_model_wts, os.path.join(BASE_DIR, f'{model_name}_best.pth'))
-    print(f'模型已保存至：{os.path.join(BASE_DIR, f"{model_name}_best.pth")}')
+    # 根据数据路径生成数据集名称
+    if data_dir is not None:
+        dataset_name = os.path.basename(os.path.normpath(data_dir))
+    else:
+        dataset_name = 'FashionMNIST'
+    model_filename = f'{model_name}_{dataset_name}_best.pth'
+    torch.save(best_model_wts, os.path.join(BASE_DIR, model_filename))
+    print(f'模型已保存至：{os.path.join(BASE_DIR, model_filename)}')
 
     train_process = pd.DataFrame(
         data={
@@ -366,9 +372,14 @@ if __name__ == '__main__':
             print(f'No model {args.model}')
             exit(0)
 
-        # 加载模型权重
+        # 加载模型权重 - 根据数据路径生成数据集名称
         BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-        model_path = os.path.join(BASE_DIR, f'{args.model}_best.pth')
+        if args.data_dir:
+            dataset_name = os.path.basename(os.path.normpath(args.data_dir))
+        else:
+            dataset_name = 'FashionMNIST'
+        model_filename = f'{args.model}_{dataset_name}_best.pth'
+        model_path = os.path.join(BASE_DIR, model_filename)
         if not os.path.exists(model_path):
             print(f'模型文件不存在：{model_path}')
             exit(0)
