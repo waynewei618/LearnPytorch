@@ -189,7 +189,7 @@ def load_data(photo_size, batch_size, data_dir=None, mode='train'):
         return train_dataloader, val_dataloader
 
 
-def train(model: nn.Module, train_data_loader, val_data_loader, num_epochs):
+def train(model: nn.Module, train_data_loader, val_data_loader, num_epochs, data_dir=None):
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
     critertion: nn.CrossEntropyLoss = nn.CrossEntropyLoss()
@@ -350,7 +350,7 @@ if __name__ == '__main__':
             print("使用 FashionMNIST 数据集")
 
         train_data, val_data = load_data(args.photo_size, args.batch_size, data_path, mode='train')
-        train_process = train(model, train_data, val_data, num_epochs=20)
+        train_process = train(model, train_data, val_data, num_epochs=20, data_dir=data_path)
         matplot_acc_loss(train_process)
 
     elif args.mode == 'test':
